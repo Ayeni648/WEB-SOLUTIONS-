@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Solutions - Freelance Marketplace</title>
+
+    <style>
+        :root {
+            --bg: #0b1220;
+            --card: #111827;
+            --primary: #22c55e;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, Arial;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: var(--primary);
+            font-size: 22px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav ul li {
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        nav ul li:hover {
+            color: var(--primary);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 14px;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        /* FREELANCER */
+        .tag {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* CONTACT */
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #1f2937;
+            color: white;
+        }
+
+        /* WHATSAPP */
+        .whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 22px;
+            text-decoration: none;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card);
+            padding: 25px;
+            width: 90%;
+            max-width: 520px;
+            border-radius: 14px;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--muted);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <h1>Web Solutions</h1>
+        <ul>
+            <li onclick="scrollTo('home')">Home</li>
+            <li onclick="scrollTo('services')">Services</li>
+            <li onclick="scrollTo('freelancers')">Freelancers</li>
+            <li onclick="scrollTo('contact')">Contact</li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <h2>Hire Top Remote Freelancers</h2>
+        <p>Modern marketplace for developers, designers & digital professionals</p>
+        <button class="btn" onclick="scrollTo('freelancers')">Browse Freelancers</button>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <h2>Services</h2>
+        <div class="grid">
+            <div class="card">Web Development</div>
+            <div class="card">Mobile Apps</div>
+            <div class="card">UI/UX Design</div>
+            <div class="card">API Development</div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section>
+        <h2>Portfolio</h2>
+        <div class="grid">
+            <div class="card">E-commerce Platform</div>
+            <div class="card">Job Board System</div>
+            <div class="card">SaaS Dashboard</div>
+        </div>
+    </section>
+
+    <!-- FREELANCERS -->
+    <section id="freelancers">
+        <h2>Freelancers</h2>
+        <div class="grid" id="list"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contact</h2>
+        <input placeholder="Name">
+        <input placeholder="Email">
+        <textarea rows="5" placeholder="Message"></textarea>
+        <br><br>
+        <button class="btn">Send Message</button>
+    </section>
+
+    <!-- WHATSAPP -->
+    <a class="whatsapp" href="https://wa.me/234XXXXXXXXXX">💬</a>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">✖</span>
+            <div id="modalBody"></div>
+            <br>
+            <button class="btn" onclick="hire()">Hire Freelancer</button>
+        </div>
+    </div>
+
+    <script>
+        const freelancers = [{
+                id: 1,
+                name: "John Doe",
+                title: "Full Stack Developer",
+                skills: "Laravel, React, Node.js",
+                rate: 25,
+                rating: 4.8,
+                bio: "Experienced developer building scalable systems."
+            },
+            {
+                id: 2,
+                name: "Sarah Ali",
+                title: "UI/UX Designer",
+                skills: "Figma, Adobe XD",
+                rate: 20,
+                rating: 4.7,
+                bio: "Designing modern and clean interfaces."
+            },
+            {
+                id: 3,
+                name: "David Kim",
+                title: "Mobile Developer",
+                skills: "Flutter, Kotlin",
+                rate: 30,
+                rating: 4.9,
+                bio: "Expert in mobile app development."
+            }
+        ];
+
+        let selected = null;
+
+        const list = document.getElementById("list");
+
+        freelancers.forEach(f => {
+            const div = document.createElement("div");
+            div.className = "card";
+            div.innerHTML = `
+<h3>${f.name}</h3>
+<p class="tag">${f.title}</p>
+<p>${f.skills}</p>
+<p>$${f.rate}/hr</p>
+<p>⭐ ${f.rating}</p>
+<button class="btn" onclick="openModal(${f.id})">View Profile</button>
+`;
+            list.appendChild(div);
+        });
+
+        function openModal(id) {
+            selected = freelancers.find(f => f.id === id);
+
+            document.getElementById("modalBody").innerHTML = `
+<h2>${selected.name}</h2>
+<p class="tag">${selected.title}</p>
+<p>${selected.bio}</p>
+<p><b>Skills:</b> ${selected.skills}</p>
+<p><b>Rate:</b> $${selected.rate}/hr</p>
+<p><b>Rating:</b> ⭐ ${selected.rating}</p>
+`;
+
+            document.getElementById("modal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("modal").style.display = "none";
+        }
+
+        function hire() {
+            alert("Hire request sent!");
+            setTimeout(() => {
+                alert("🎉 Hired successfully! Payment simulated (pending)");
+            }, 500);
+            closeModal();
+        }
+
+        function scrollTo(id) {
+            document.getElementById(id).scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+
+</html>
